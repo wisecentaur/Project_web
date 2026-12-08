@@ -24,15 +24,4 @@ if (count === 0) {
   insert.run('The Last of Us Part I', 'PlayStation 5', 1500, 'Вживаний', 0);
 }
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS orders (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    game TEXT NOT NULL,
-    delivery TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )
-`);
-
 export default db;

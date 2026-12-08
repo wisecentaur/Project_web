@@ -77,24 +77,6 @@ app.get('/api/search', (req, res) => {
   res.json(items);
 });
 
-app.post('/api/orders', (req, res) => {
-  const { name, phone, game, delivery } = req.body || {};
-  const values = [name, phone, game, delivery].map(v => (typeof v === 'string' ? v.trim() : ''));
-
-  if (values.some(v => v === '' || v.length > 100 || /[<>]/.test(v))) {
-    return res.status(400).json({ error: 'Заповніть усі поля (без символів < і >)' });
-  }
-  if (!/^\+?\d{10,12}$/.test(values[1])) {
-    return res.status(400).json({ error: 'Некоректний номер телефону' });
-  }
-
-  const result = db
-    .prepare('INSERT INTO orders (name, phone, game, delivery) VALUES (?, ?, ?, ?)')
-    .run(...values);
-
-  res.status(201).json({ id: Number(result.lastInsertRowid) });
-});
-
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Сервер працює на порту ${PORT}`);
